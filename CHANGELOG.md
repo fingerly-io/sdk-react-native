@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.2
+
+- Uses Android SDK 0.5.1: a slow first connection no longer sends a report
+  without its hardware proof, which scored the device and withheld its visitor
+  ID. iOS stays 0.4.2.
+
 ## 0.5.1
 
 - Uses iOS SDK 0.4.2: a slow first connection no longer sends a report without
