@@ -1,5 +1,5 @@
 /**
- * Contract and unit suite for `@fingerly/react-native` (`0.5.2`, `v: 3`).
+ * Contract and unit suite for `@fingerly/react-native` (`0.5.3`, `v: 3`).
  */
 
 import { readFileSync } from 'node:fs'
@@ -1065,8 +1065,8 @@ describe('deleteStoredIdentity (GDPR / privacy erasure)', () => {
   })
 })
 
-describe('version, native coordinates, and bridge selector parity (0.5.2)', () => {
-  it('aligns package.json, podspec, fingerly-binary.json, and android/build.gradle at 0.5.2', () => {
+describe('version, native coordinates, and bridge selector parity (0.5.3)', () => {
+  it('aligns package.json, podspec, fingerly-binary.json, and android/build.gradle at 0.5.3', () => {
     const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
     // The @fingerly/types this package resolves: packages/types in this
     // repository, client/web/types when it builds inside the sdks workspace.
@@ -1079,11 +1079,11 @@ describe('version, native coordinates, and bridge selector parity (0.5.2)', () =
     const manifest = readFileSync(new URL('../android/src/main/AndroidManifest.xml', import.meta.url), 'utf8')
     const fetchScript = readFileSync(new URL('../ios/fetch-fingerly-xcframework.sh', import.meta.url), 'utf8')
 
-    expect(pkg.version).toBe('0.5.2')
+    expect(pkg.version).toBe('0.5.3')
     // The contract types may move ahead of the bridge; it needs the signal names of 0.6.0 on.
     const [typesMajor, typesMinor] = typesPkg.version.split('.').map(Number)
     expect(typesMajor === 0 && (typesMinor ?? 0) >= 6).toBe(true)
-    expect(podspec).toMatch(/s\.version\s*=\s*'0\.5\.2'/)
+    expect(podspec).toMatch(/s\.version\s*=\s*'0\.5\.3'/)
     expect(binary).toEqual({
       version: '0.4.2',
       url: 'https://maven.fingerly.io/ios/Fingerly-0.4.2.xcframework.zip',
@@ -1093,9 +1093,9 @@ describe('version, native coordinates, and bridge selector parity (0.5.2)', () =
     expect(fetchScript).toContain('FINGERLY_XCFRAMEWORK_PATH')
     expect(fetchScript).toContain('anchor apple generic and certificate leaf[subject.OU]')
     expect(gradle).toContain('mavenLocal()')
-    expect(gradle).toContain("implementation 'io.fingerly:fingerly:0.5.1'")
-    expect(gradle).toContain("compileOnly 'io.fingerly:fingerly-app-checks:0.5.1'")
-    expect(gradle).toContain("compileOnly 'io.fingerly:fingerly-play-integrity:0.5.1'")
+    expect(gradle).toContain("implementation 'io.fingerly:fingerly:0.5.2'")
+    expect(gradle).toContain("compileOnly 'io.fingerly:fingerly-app-checks:0.5.2'")
+    expect(gradle).toContain("compileOnly 'io.fingerly:fingerly-play-integrity:0.5.2'")
     expect(gradle).not.toMatch(/^\s*(implementation|api)\s+['"]io\.fingerly:fingerly-(app-checks|play-integrity)/m)
     expect(manifest.replace(/<!--[\s\S]*?-->/g, '')).not.toContain('<queries')
   })

@@ -21,7 +21,7 @@
 
 ## What is this
 
-`@fingerly/react-native` (`0.5.2`, `v: 3`) is the React Native bridge to the Fingerly native iOS and Android SDKs, which do the collecting. You call `identify()` from JavaScript and get back a request ID and a visitor ID to send to your own backend, which decides what to do. [Fingerly](https://fingerly.io) is a device intelligence API that helps you protect signups, logins and payments from fraud and abuse.
+`@fingerly/react-native` (`0.5.3`, `v: 3`) is the React Native bridge to the Fingerly native iOS and Android SDKs, which do the collecting. You call `identify()` from JavaScript and get back a request ID and a visitor ID to send to your own backend, which decides what to do. [Fingerly](https://fingerly.io) is a device intelligence API that helps you protect signups, logins and payments from fraud and abuse.
 
 ## Getting started
 
@@ -29,11 +29,11 @@
 2. **Install the package.** Autolinking handles the rest.
 
    ```sh
-   pnpm add @fingerly/react-native@^0.5.2
+   pnpm add @fingerly/react-native@^0.5.3
    cd ios && pod install
    ```
 
-   Rebuild the native app afterwards. `npm install @fingerly/react-native@^0.5.2` and `yarn add @fingerly/react-native@^0.5.2` work as well.
+   Rebuild the native app afterwards. `npm install @fingerly/react-native@^0.5.3` and `yarn add @fingerly/react-native@^0.5.3` work as well.
 
 3. **Identify.**
 
@@ -212,7 +212,7 @@ Five statuses, never a hole: `ok`, `unsupported`, `blocked`, `timeout`, `error`.
 
 ## Platform setup
 
-The bridge forwards to the native SDKs (iOS `0.4.2`, Android `0.5.1`) and adds no scoring logic of its own. `ios/FingerlyModule.swift` calls the [iOS SDK (`0.4.2`)](https://github.com/fingerly-io/sdk-ios) (15 native sources, `FingerlyPtrAuth` integrity and App Attest), and `android/…/FingerlyModule.kt` calls the Android SDK (`io.fingerly:fingerly:0.5.1`, 20 native sources and persistent 24h TEE Keystore signing); each forwards to that SDK's `FingerlyBridge`.
+The bridge forwards to the native SDKs (iOS `0.4.2`, Android `0.5.2`) and adds no scoring logic of its own. `ios/FingerlyModule.swift` calls the [iOS SDK (`0.4.2`)](https://github.com/fingerly-io/sdk-ios) (15 native sources, `FingerlyPtrAuth` integrity and App Attest), and `android/…/FingerlyModule.kt` calls the Android SDK (`io.fingerly:fingerly:0.5.2`, 20 native sources and persistent 24h TEE Keystore signing); each forwards to that SDK's `FingerlyBridge`.
 
 <details>
 <summary><b>iOS</b></summary>
@@ -226,27 +226,27 @@ The Play Integrity project number passed to `load` is ignored on iOS.
 <details>
 <summary><b>Android</b></summary>
 
-The Android module depends on `io.fingerly:fingerly:0.5.1` from Fingerly's Maven repository, `https://maven.fingerly.io`, which the bridge adds to the Gradle build itself, so the host app needs no repository override. The bridge checks `mavenLocal()` first, for local staging.
+The Android module depends on `io.fingerly:fingerly:0.5.2` from Fingerly's Maven repository, `https://maven.fingerly.io`, which the bridge adds to the Gradle build itself, so the host app needs no repository override. The bridge checks `mavenLocal()` first, for local staging.
 
 **Reinstalls on Android.** The Android SDK reads `ANDROID_ID` and sends it only as a SHA-256 digest keyed by your app's signing certificate (`identity.ssaid_digest`), never the value itself; it needs no permission and shows no prompt. The server uses it only for a report that hardware attestation verified on a device with a locked bootloader and a verified boot, so on such a phone a reinstall keeps its `visitorId` until a factory reset or a change of your app's signing key. Any other report is identified by its install ID alone, as on iOS, where a reinstall always starts with a new install ID. Answer "Device or other IDs" in your app's Play Data safety form accordingly.
 
-**Installed-app checks are opt-in (`io.fingerly:fingerly-app-checks:0.5.1`).** Core `io.fingerly:fingerly:0.5.1` carries zero `<queries>` entries in its manifest, because Google Play treats installed-app visibility as personal and sensitive data. If your app can justify package visibility for the 17 root managers, hooking frameworks and dual-space cloners in its Play review, add the sibling artifact at `0.5.1` to your app's Android module and declare "App activity: Installed apps" in the Data safety form:
+**Installed-app checks are opt-in (`io.fingerly:fingerly-app-checks:0.5.2`).** Core `io.fingerly:fingerly:0.5.2` carries zero `<queries>` entries in its manifest, because Google Play treats installed-app visibility as personal and sensitive data. If your app can justify package visibility for the 17 root managers, hooking frameworks and dual-space cloners in its Play review, add the sibling artifact at `0.5.2` to your app's Android module and declare "App activity: Installed apps" in the Data safety form:
 
 ```groovy
 // android/app/build.gradle
 dependencies {
-    implementation 'io.fingerly:fingerly-app-checks:0.5.1'
+    implementation 'io.fingerly:fingerly-app-checks:0.5.2'
 }
 ```
 
 `FingerlyModule` wires `FingerlyAppChecks()` automatically when the artifact is on the classpath, without `Class.forName` reflection. Without it, no `<queries>` entries are merged and nothing about other installed apps leaves the device, while sandbox and process-map cloner detection still runs.
 
-**Play Integrity (optional, `io.fingerly:fingerly-play-integrity:0.5.1`).** To add Google Play Integrity Standard tokens bound to the `v: 3` `statementDigest`, add the artifact to your app's Android module and pass your Google Cloud project number, the one linked to the app in Play Console, to `load`:
+**Play Integrity (optional, `io.fingerly:fingerly-play-integrity:0.5.2`).** To add Google Play Integrity Standard tokens bound to the `v: 3` `statementDigest`, add the artifact to your app's Android module and pass your Google Cloud project number, the one linked to the app in Play Console, to `load`:
 
 ```groovy
 // android/app/build.gradle
 dependencies {
-    implementation 'io.fingerly:fingerly-play-integrity:0.5.1'
+    implementation 'io.fingerly:fingerly-play-integrity:0.5.2'
 }
 ```
 

@@ -125,7 +125,7 @@ class FingerlyModule(context: ReactApplicationContext) : ReactContextBaseJavaMod
     }
 
     /**
-     * Forwards `tag`, `submit`, and `automatic` to the native Android `0.5.1`
+     * Forwards `tag`, `submit`, and `automatic` to the native Android `0.5.2`
      * bridge.
      */
     @ReactMethod
