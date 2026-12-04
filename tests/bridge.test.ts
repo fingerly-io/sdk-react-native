@@ -612,6 +612,7 @@ const SERVER_SIGNALS = [
   'play_app_unrecognized',
   'play_device_integrity_failed',
   'privacy_settings',
+  'private_profile',
   'probe_errors',
   'proxy',
   'remote_control',
@@ -662,7 +663,7 @@ describe('named constants', () => {
 
   it('pin every value to the server lists', () => {
     expect([...Object.values(Signal)].sort()).toEqual(SERVER_SIGNALS)
-    expect(Object.values(Signal)).toHaveLength(75)
+    expect(Object.values(Signal)).toHaveLength(76)
     expect(Object.values(Signal)).not.toContain('app_attest_key_churn')
     expect(Object.values(SuspectLevel)).toEqual(['low', 'medium', 'high'])
     expect(Object.values(Confidence)).toEqual(['low', 'medium', 'high'])
