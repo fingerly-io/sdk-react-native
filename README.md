@@ -208,7 +208,7 @@ for (const [id, outcome] of Object.entries(report.sources)) {
 }
 ```
 
-Five statuses, never a hole: `ok`, `unsupported`, `blocked`, `timeout`, `error`. A `blocked` outcome is information in its own right, not a missing value: a `blocked` jailbreak probe is stronger evidence than any value it could have returned, because `lstat` on a path does not fail unless something made it. `collect()` needs consent and rejects with a `ConsentError` without it.
+Five statuses, never a hole: `ok`, `unsupported`, `blocked`, `timeout`, `error`. A `blocked` outcome is information in its own right, not a missing value: a check that was blocked can say more than the value it would have returned. `collect()` needs consent and rejects with a `ConsentError` without it.
 
 ## Platform setup
 
@@ -268,7 +268,7 @@ The rest of the setup, the service account uploaded to your Fingerly project and
 
 ## How it works
 
-This package collects nothing, by design. Almost everything worth collecting on a phone is out of reach of JavaScript: `lstat` on jailbreak paths, the dyld image list, the `P_TRACED` flag, Secure Enclave App Attest and TEE Keystore signing, the TLS chain the app was actually served. A package that collected only what JavaScript can reach would report a jailbroken, instrumented device as clean. That is worse than reporting nothing, because a customer would believe it.
+This package collects nothing, by design. Almost everything worth collecting on a phone is out of reach of JavaScript: the native integrity checks, Secure Enclave App Attest and TEE Keystore signing, the TLS chain the app was actually served. A package that collected only what JavaScript can reach would report a jailbroken, instrumented device as clean. That is worse than reporting nothing, because a customer would believe it.
 
 The package calls the native SDK and hands back what it produced. The collection logic lives in one place per platform, in Swift and in Kotlin, so improving it improves React Native, Flutter, Lynx and native apps at the same time rather than four times over. What the signals mean is decided on the server.
 

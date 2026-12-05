@@ -9,7 +9,7 @@
 ///
 /// # Why the work is not on the main thread
 ///
-/// `identify` runs a filesystem sweep, a dyld walk and a TLS handshake. React
+/// `identify` runs the native integrity checks and a TLS handshake. React
 /// Native calls a module method on its own module queue by default, and
 /// `requiresMainQueueSetup` below says this module does not need the main
 /// thread to be constructed — which keeps a fingerprint off the thread that
