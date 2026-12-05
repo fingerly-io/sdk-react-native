@@ -4,8 +4,7 @@
  * # This package collects nothing
  *
  * That is the design, not a limitation. Every signal worth having on a phone is
- * unreachable from JavaScript: `lstat` on `/var/jb`, the dyld image list, the
- * thread names Frida leaves behind, the `P_TRACED` flag, hardware App Attest /
+ * unreachable from JavaScript: the native integrity checks, hardware App Attest /
  * Android Keystore signing, the TLS chain the app was actually served. A React
  * Native bridge can reach none of them.
  *

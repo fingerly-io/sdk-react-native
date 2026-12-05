@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.3
+
+- Uses Android SDK 0.5.2: fewer false alarms on ordinary phones and stronger
+  device integrity checks. iOS stays 0.4.2.
+- Names the Android `private_profile` signal.
+
 ## 0.5.2
 
 - Uses Android SDK 0.5.1: a slow first connection no longer sends a report
